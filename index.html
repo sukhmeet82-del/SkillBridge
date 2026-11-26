@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SkillBridge – Vocational Training and Job Placement</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600&family=Sora:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="#home">SkillBridge</a>
+    <nav>
+      <a href="#courses">Courses</a>
+      <a href="#enroll">Enroll</a>
+      <a href="#skills">Skill check</a>
+      <a href="#jobs">Jobs</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <h1>Learn a trade. Get hired.</h1>
+      <p>Free, short job-ready courses for young people, with entry-level openings from partner employers waiting at the end.</p>
+      <a class="btn" href="#courses">See courses</a>
+      <ul class="facts">
+        <li><b id="s-courses">0</b>courses</li>
+        <li><b id="s-rate">0%</b>average placement</li>
+        <li><b id="s-jobs">0</b>open vacancies</li>
+      </ul>
+    </section>
+
+    <section id="courses">
+      <h2>Course catalog</h2>
+      <div class="filters">
+        <input id="c-search" type="search" placeholder="Search courses" aria-label="Search courses">
+        <select id="c-field" aria-label="Filter by field"></select>
+      </div>
+      <div class="grid" id="course-list"></div>
+      <p class="muted" id="course-empty" hidden>No courses match. Clear the search or pick another field.</p>
+    </section>
+
+    <section id="enroll">
+      <h2>Enroll in a course</h2>
+      <form id="enroll-form" novalidate>
+        <label>Full name<input id="e-name" autocomplete="name" required></label>
+        <label>Age<input id="e-age" type="number" min="15" max="35" required></label>
+        <label>Phone<input id="e-phone" inputmode="numeric" placeholder="10 digits" required></label>
+        <label>Email<input id="e-email" type="email" required></label>
+        <label>Highest education
+          <select id="e-edu" required>
+            <option value="">Select</option>
+            <option>Below 8th grade</option><option>8th to 10th grade</option>
+            <option>12th grade</option><option>Diploma or ITI</option><option>Some college</option>
+          </select>
+        </label>
+        <label>Course<select id="e-course" required></select></label>
+        <label class="wide">Career aspiration
+          <textarea id="e-goal" rows="3" required placeholder="What job do you want in two years?"></textarea>
+          <small id="goal-count">0 / 200</small>
+        </label>
+        <p class="error" id="e-error" role="alert"></p>
+        <button class="btn" type="submit">Enroll now</button>
+      </form>
+      <div class="notice" id="e-done" hidden></div>
+    </section>
+
+    <section id="skills">
+      <h2>Skill competency check</h2>
+      <label class="inline">Course
+        <select id="k-course"></select>
+      </label>
+      <div class="two">
+        <div>
+          <h3>Skills checklist</h3>
+          <ul class="checks" id="k-list"></ul>
+        </div>
+        <div>
+          <h3>Practical assessment</h3>
+          <div id="k-practicals"></div>
+        </div>
+      </div>
+      <div class="score" id="k-score" aria-live="polite"></div>
+    </section>
+
+    <section id="jobs">
+      <h2>Job placement board</h2>
+      <div class="filters">
+        <input id="j-search" type="search" placeholder="Search role, employer or city" aria-label="Search jobs">
+        <select id="j-field" aria-label="Filter jobs by field"></select>
+      </div>
+      <div class="grid" id="job-list"></div>
+      <p class="muted" id="job-empty" hidden>No vacancies match. Try a different field or search.</p>
+    </section>
+  </main>
+
+  <footer>SkillBridge · Student project demo. Employers and data are sample content; entries stay in your browser.</footer>
+  <div id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
